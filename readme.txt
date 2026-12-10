@@ -144,6 +144,10 @@ Collect numeric data with validation. Perfect for quantity fields, age inputs, b
 
 Jump-start your forms with industry-specific templates: business consultation, project inquiry, patient intake, real estate listings, job applications, restaurant reservations, and more.
 
+= Works with AI =
+
+Connect Claude, ChatGPT or another AI assistant to your site with the free [WPZOOM AI Connect](https://wordpress.org/plugins/wpzoom-ai-connect/) plugin, then ask it to create a contact form and add it to a page, or to send a form's emails to a new address. WPZOOM Forms registers its own abilities, so any MCP connector that supports the WordPress Abilities API can use them.
+
 **Love WPZOOM Forms?** Help other WordPress users find a great contact form plugin by [leaving a 5-star review](https://wordpress.org/support/plugin/wpzoom-forms/reviews/#new-post). Your feedback helps us continue improving and adding new features for the community.
 
 ## WPZOOM Forms vs Other Contact Form Plugins
@@ -223,6 +227,9 @@ Please report security bugs found in the source code of the plugin through the [
 
 
 == Changelog ==
+
+= Unreleased =
+* New: "AI" tab in Settings with example prompts and one-click setup of WPZOOM AI Connect
 
 = 2.0.13 =
 * Fixed a security issue: form submissions can now be viewed only by users who can edit others' posts (Editors and Administrators)

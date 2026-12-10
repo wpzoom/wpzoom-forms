@@ -3480,6 +3480,11 @@ require_once WPZOOM_FORMS_PATH . 'classes/class-wpzoom-forms-submission-handler.
 require_once WPZOOM_FORMS_PATH . 'classes/class-wpzoom-forms-builder-page.php';
 require_once WPZOOM_FORMS_PATH . 'classes/class-wpzoom-forms-submission-view.php';
 
+// AI: the shared WPZOOM AI Connect installer, the Settings > AI tab and the plugin's abilities (WordPress 6.9+).
+require_once WPZOOM_FORMS_PATH . 'classes/class-wpzoom-ai-connect-installer.php';
+require_once WPZOOM_FORMS_PATH . 'classes/class-wpzoom-forms-ai.php';
+require_once WPZOOM_FORMS_PATH . 'classes/class-wpzoom-forms-abilities.php';
+
 /**
  * Shared embed helper used by the shortcode and the Elementor widget.
  *
