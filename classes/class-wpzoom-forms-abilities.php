@@ -278,6 +278,11 @@ class WPZOOM_Forms_Abilities {
 		return (int) $q->found_posts;
 	}
 
+	/** A post date as ISO 8601, from the GMT column, or the local one where GMT is empty (drafts). */
+	private static function iso_date( $gmt, $local ) {
+		return mysql2date( 'c', $gmt && '0000-00-00 00:00:00' !== $gmt ? $gmt : $local, false );
+	}
+
 	/** The form's schema (fields and settings), built in memory for forms not yet saved in the new builder. */
 	private static function schema( $form_id ) {
 		$schema = WPZOOM_Forms_Schema::get_for_form( $form_id );
@@ -313,7 +318,7 @@ class WPZOOM_Forms_Abilities {
 				'status'    => $post->post_status,
 				'fields'    => isset( $schema['fields'] ) ? count( $schema['fields'] ) : 0,
 				'entries'   => self::entry_count( $post->ID ),
-				'modified'  => mysql2date( 'c', $post->post_modified_gmt ? $post->post_modified_gmt : $post->post_modified, false ),
+				'modified'  => self::iso_date( $post->post_modified_gmt, $post->post_modified ),
 				'shortcode' => '[wpzf_form id="' . $post->ID . '"]',
 				'edit_url'  => admin_url( 'admin.php?page=wpzf-form-builder&id=' . $post->ID ),
 			);
@@ -437,7 +442,7 @@ class WPZOOM_Forms_Abilities {
 				'id'         => $post->ID,
 				'form_id'    => $entry_form,
 				'form_title' => $titles[ $entry_form ],
-				'date'       => mysql2date( 'c', $post->post_date_gmt ? $post->post_date_gmt : $post->post_date, false ),
+				'date'       => self::iso_date( $post->post_date_gmt, $post->post_date ),
 				'status'     => $post->post_status,
 				'answers'    => (object) $answers,
 			);
