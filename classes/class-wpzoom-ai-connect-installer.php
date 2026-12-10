@@ -417,6 +417,7 @@ if ( defined( 'WPZOOM_AI_CONNECT_INSTALLER_FILE' ) && __FILE__ === WPZOOM_AI_CON
 				. '.wpzoom-aic-card__head{display:flex;gap:16px;align-items:flex-start}'
 				. '.wpzoom-aic-card__mark{flex:none;line-height:0}'
 				. '.wpzoom-aic-card h2.wpzoom-aic-card__title{margin:0 0 4px!important;padding:0!important;font-size:20px!important;font-weight:600!important;line-height:1.3!important;color:#09090b!important;text-transform:none!important;letter-spacing:0!important}'
+				. '.wpzoom-aic-card h2.wpzoom-aic-card__title::before,.wpzoom-aic-card h2.wpzoom-aic-card__title::after{content:none!important;display:none!important}.wpzoom-aic-card h2.wpzoom-aic-card__title{border:0!important;background:none!important}'
 				. '.wpzoom-aic-card p.wpzoom-aic-card__text{margin:0!important;font-size:14px!important;color:#52525b!important}'
 				. '.wpzoom-aic-card__chat{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin:22px 0 0;padding:20px;background:#f4f4f5;border-radius:10px}'
 				. '.wpzoom-aic-card__msg{max-width:88%;margin:0;padding:10px 14px;background:#27272a;color:#fff;border-radius:14px 14px 4px 14px;font-size:14px;line-height:1.5}'
