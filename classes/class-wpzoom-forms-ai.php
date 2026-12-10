@@ -65,6 +65,9 @@ class WPZOOM_Forms_AI {
 			'error_install'     => __( 'You are not allowed to install plugins on this site.', 'wpzoom-forms' ),
 			'error_activate'    => __( 'You are not allowed to activate plugins on this site.', 'wpzoom-forms' ),
 			'error_files'       => __( 'WordPress could not write the plugin files here.', 'wpzoom-forms' ),
+			'works_with'        => __( 'Works with', 'wpzoom-forms' ),
+			'learn_more'        => __( 'Learn more about AI Connect', 'wpzoom-forms' ),
+			'unsupported'       => __( 'AI features need WordPress 6.9 or newer.', 'wpzoom-forms' ),
 		);
 	}
 
@@ -112,7 +115,7 @@ class WPZOOM_Forms_AI {
 			'sections'     => array(
 				array(
 					'id'            => 'wpzoom_section_ai',
-					'title'         => __( 'Manage forms with AI', 'wpzoom-forms' ),
+					'title'         => '', // The card below has the heading.
 					'page'          => self::GROUP,
 					'callback'      => array( __CLASS__, 'section_cb' ),
 					'after_section' => array( __CLASS__, 'section_after_cb' ),
@@ -146,37 +149,28 @@ class WPZOOM_Forms_AI {
 		return $settings;
 	}
 
-	/** Intro, example prompts and the AI Connect button. */
+	/** The AI card: AI Connect mark, intro, example prompts as chat messages, the AI Connect button. */
 	public static function section_cb() {
-		$prompts = array(
-			__( 'Create a contact form with name, email, budget and message, and add it to my Contact page.', 'wpzoom-forms' ),
-			__( 'Send the emails from my Quote form to sales@example.com and change its thank-you message.', 'wpzoom-forms' ),
-			__( 'Summarize this week\'s entries from my Contact form. (Needs "Let AI read form entries".)', 'wpzoom-forms' ),
+		if ( ! class_exists( 'WPZOOM_AI_Connect_Installer' ) ) {
+			return;
+		}
+		WPZOOM_AI_Connect_Installer::card(
+			array(
+				'source'  => self::SOURCE,
+				'title'   => __( 'Manage your forms with AI', 'wpzoom-forms' ),
+				'text'    => __( 'Connect Claude or ChatGPT to this site with the free WPZOOM AI Connect plugin, then ask in plain words. It asks you before it changes anything.', 'wpzoom-forms' ),
+				'prompts' => array(
+					__( 'Create a contact form with name, email, budget and message, and add it to my Contact page.', 'wpzoom-forms' ),
+					__( 'Send the emails from my Quote form to sales@example.com and change its thank-you message.', 'wpzoom-forms' ),
+					__( 'Summarize this week\'s entries from my Contact form.', 'wpzoom-forms' ),
+				),
+				'labels'  => self::labels(),
+			)
 		);
-		?>
-		<p class="section-description"><?php esc_html_e( 'Connect Claude or ChatGPT to this site with the free WPZOOM AI Connect plugin, then ask in plain words. It asks you before it changes anything.', 'wpzoom-forms' ); ?></p>
-		<p><strong><?php esc_html_e( 'Try asking:', 'wpzoom-forms' ); ?></strong></p>
-		<ul class="wpzf-ai-prompts">
-			<?php foreach ( $prompts as $prompt ) : ?>
-				<li><?php echo esc_html( $prompt ); ?></li>
-			<?php endforeach; ?>
-		</ul>
-		<?php if ( ! self::supported() ) : ?>
-			<p class="wpzf-ai-unsupported"><?php esc_html_e( 'AI features need WordPress 6.9 or newer.', 'wpzoom-forms' ); ?></p>
-		<?php else : ?>
-			<p class="wpzf-ai-action"><?php self::button(); ?></p>
-		<?php endif; ?>
-		<?php
 	}
 
-	/** The "Learn more" link under the switches. */
-	public static function section_after_cb() {
-		?>
-		<p class="wpzf-ai-learn-more">
-			<a href="https://www.wpzoom.com/plugins/ai-connect/" target="_blank" rel="noopener"><?php esc_html_e( 'Learn more about WPZOOM AI Connect', 'wpzoom-forms' ); ?></a>
-		</p>
-		<?php
-	}
+	/** Nothing after the switches: the card has the Learn more link. */
+	public static function section_after_cb() {}
 
 	/** A few lines of CSS for the AI tab, on the Settings screen only. */
 	public static function styles( $hook ) {
@@ -185,9 +179,7 @@ class WPZOOM_Forms_AI {
 		}
 		wp_add_inline_style(
 			'wpzoom-forms-admin-style',
-			'.wpzf-ai-prompts{list-style:disc;margin:0 0 16px 20px}.wpzf-ai-prompts li{margin-bottom:6px}'
-			. '.wpzf-ai-action .wpzoom-aic-status{margin-left:10px}.wpzf-ai-action .wpzoom-aic-status.is-error{color:#d63638}'
-			. '.wpzf-ai-learn-more{margin-top:16px}'
+			'#' . self::TAB . ' .wpzoom-aic-card{margin-top:0}'
 		);
 	}
 }
